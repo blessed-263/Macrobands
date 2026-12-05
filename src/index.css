@@ -3,6 +3,7 @@
 @theme {
   --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
   --font-syne: "Syne Variable", ui-sans-serif, sans-serif;
+  --font-display: "Instrument Serif", ui-serif, Georgia, serif;
 }
 
 body {
@@ -15,6 +16,10 @@ body {
 
 .font-syne {
   font-family: var(--font-syne);
+}
+
+.font-display {
+  font-family: var(--font-display);
 }
 
 .text-balance {

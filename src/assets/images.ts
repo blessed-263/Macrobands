@@ -3,6 +3,7 @@
 /** Pixel size of each WebP on disk (matches sharp output from `npm run optimize-images`). */
 export const intrinsicDimensions = {
   heroLogistics: { width: 1672, height: 941 },
+  heroMultimodalSunset: { width: 1672, height: 941 },
   philosophyArchitecture: { width: 1536, height: 1024 },
   servicesBanner: { width: 1536, height: 1024 },
   servicesMid: { width: 1536, height: 1024 },
@@ -12,6 +13,7 @@ const p = (name: string) => `/images/${name}`;
 
 export const images = {
   heroLogistics: p('hero-logistics.webp'),
+  heroMultimodalSunset: p('hero-multimodal-sunset.webp'),
   containerTerminal: p('container-terminal.webp'),
   homeCustomsBrokering: p('home-customs-brokering.webp'),
   homeRoadFreight: p('home-road-freight.webp'),

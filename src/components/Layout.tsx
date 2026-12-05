@@ -110,7 +110,7 @@ export default function Layout() {
     };
     tw('twitter:title', title);
     tw('twitter:description', description);
-    tw('twitter:image', `${SITE_ORIGIN}/images/hero-logistics.webp`);
+    tw('twitter:image', `${SITE_ORIGIN}/images/hero-multimodal-sunset.webp`);
 
     let ogImage = document.head.querySelector('meta[property="og:image"]');
     if (!ogImage) {
@@ -118,7 +118,7 @@ export default function Layout() {
       ogImage.setAttribute('property', 'og:image');
       document.head.appendChild(ogImage);
     }
-    ogImage.setAttribute('content', `${SITE_ORIGIN}/images/hero-logistics.webp`);
+    ogImage.setAttribute('content', `${SITE_ORIGIN}/images/hero-multimodal-sunset.webp`);
 
     const breadcrumbNames: Record<string, string> = {
       '/': 'Home',
@@ -162,14 +162,19 @@ export default function Layout() {
     { name: 'Contact', path: '/contact' },
   ];
 
+  const isHome = location.pathname === '/';
+  const heroNav = isHome && !isScrolled && !mobileMenuOpen;
+
   return (
     <div className="min-h-screen bg-[#FAFAFA] text-[#09090B] selection:bg-[#38BDF8] selection:text-white flex flex-col">
       {/* Navigation */}
       <nav
         className={`fixed top-0 w-full z-50 transition-all duration-500 ease-out ${
-          isScrolled
+          isScrolled || mobileMenuOpen
             ? 'bg-[#FAFAFA]/90 backdrop-blur-md py-4 text-[#09090B]'
-            : 'bg-transparent py-6 text-[#09090B]'
+            : heroNav
+              ? 'bg-transparent py-6 text-white'
+              : 'bg-transparent py-6 text-[#09090B]'
         }`}
       >
         <div className="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center">
@@ -183,7 +188,11 @@ export default function Layout() {
                 key={link.name} 
                 to={link.path}
                 className={`text-xs uppercase tracking-[0.2em] font-medium transition-opacity ${
-                  location.pathname === link.path ? 'opacity-100 text-[#38BDF8]' : 'opacity-[0.85] hover:opacity-100'
+                  location.pathname === link.path
+                    ? 'opacity-100 text-[#38BDF8]'
+                    : heroNav
+                      ? 'opacity-80 hover:opacity-100'
+                      : 'opacity-[0.85] hover:opacity-100'
                 }`}
               >
                 {link.name}
@@ -192,7 +201,11 @@ export default function Layout() {
           </div>
 
           <div className="md:hidden">
-            <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className={heroNav ? 'text-white' : undefined}
+              aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+            >
               {mobileMenuOpen ? <X size={24} strokeWidth={1} /> : <Menu size={24} strokeWidth={1} />}
             </button>
           </div>

@@ -14,6 +14,7 @@ const DIR = path.join(ROOT, 'public', 'images');
 /** @type {{ file: string; maxDim: number; tsKey?: string }[]} */
 const FILES = [
   { file: 'hero-logistics.webp', maxDim: 1920, tsKey: 'heroLogistics' },
+  { file: 'hero-multimodal-sunset.webp', maxDim: 1920, tsKey: 'heroMultimodalSunset' },
   { file: 'philosophy-architecture.webp', maxDim: 1600, tsKey: 'philosophyArchitecture' },
   { file: 'services-banner.webp', maxDim: 1600, tsKey: 'servicesBanner' },
   { file: 'services-mid.webp', maxDim: 1600, tsKey: 'servicesMid' },
