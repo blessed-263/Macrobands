@@ -3,7 +3,7 @@ import { ChevronDown, Menu, X } from 'lucide-react';
 import { useLocation, useOutlet, Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 
-import { dur, easePage } from '../constants/motion';
+import { dur, easeEditorial, easePage } from '../constants/motion';
 import {
   INQUIRY_EMAIL,
   INQUIRY_EMAIL_ALT,
@@ -213,24 +213,56 @@ export default function Layout() {
       </nav>
 
       {/* Mobile Menu */}
-      {mobileMenuOpen && (
-        <div className="fixed inset-0 z-40 bg-[#FAFAFA] pt-24 px-6 md:hidden">
-          <div className="flex flex-col space-y-8">
-            <Link to="/" className="text-left font-syne tracking-tight text-4xl font-light hover:italic transition-all duration-300">Home</Link>
-            {navLinks.map((link) => (
-              <Link 
-                key={link.name} 
-                to={link.path}
-                className={`text-left font-syne tracking-tight text-4xl font-light hover:italic transition-all duration-300 ${
-                  location.pathname === link.path ? 'text-[#38BDF8]' : ''
-                }`}
-              >
-                {link.name}
-              </Link>
-            ))}
-          </div>
-        </div>
-      )}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            key="mobile-menu"
+            className="fixed inset-0 z-40 bg-[#FAFAFA] pt-24 px-6 md:hidden"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.55, ease: easeEditorial }}
+          >
+            <motion.div
+              className="flex flex-col space-y-8"
+              initial="closed"
+              animate="open"
+              exit="closed"
+              variants={{
+                open: {
+                  transition: { staggerChildren: 0.09, delayChildren: 0.12 },
+                },
+                closed: {
+                  transition: { staggerChildren: 0.06, staggerDirection: -1 },
+                },
+              }}
+            >
+              {[
+                { name: 'Home', path: '/' },
+                ...navLinks,
+              ].map((link) => (
+                <motion.div
+                  key={link.path}
+                  variants={{
+                    open: { opacity: 1, y: 0 },
+                    closed: { opacity: 0, y: 18 },
+                  }}
+                  transition={{ duration: 0.5, ease: easeEditorial }}
+                >
+                  <Link
+                    to={link.path}
+                    className={`block text-left font-syne tracking-tight text-4xl font-light hover:italic transition-all duration-300 ${
+                      location.pathname === link.path ? 'text-[#38BDF8]' : ''
+                    }`}
+                  >
+                    {link.name}
+                  </Link>
+                </motion.div>
+              ))}
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Main Content Area */}
       <main className="flex-grow flex flex-col overflow-x-hidden pt-[88px]">
